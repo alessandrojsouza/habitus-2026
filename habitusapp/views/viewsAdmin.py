@@ -13,6 +13,7 @@ from habitusapp.forms import NoticiaForm, ExercicioForm
 from django.db.models import Q
 from django.views.decorators.csrf import csrf_protect, csrf_exempt
 from habitusapp.forms import ProfessorCadastroForm
+from habitusapp.signals import converter_aluno_para_professor
 from django.db import transaction
 from datetime import date
 
@@ -309,34 +310,8 @@ def promover_aluno(request):
             return redirect('promover_aluno')
 
         try:
-            with transaction.atomic():
-                # 1. Cria a instância de Professor transferindo os dados do Aluno
-                professor = Professor.objects.create(
-                    user=usuario,
-                    matricula=aluno.matricula,
-                    foto_perfil=aluno.foto_perfil if aluno.foto_perfil else None,
-                    nome=aluno.nome,
-                    cpf=aluno.cpf,
-                    data_nasc=aluno.data_nasc,
-                    email=aluno.email,
-                    telefone=aluno.telefone,
-                    ativo=True,
-                    data_admissao=date.today(),
-                    tipo_trabalho=Professor.Tipo_Trabalho.PROFESSOR,
-                    inst_formacao=None
-                )
-
-                # 2. Atualiza os grupos de permissão
-                grupo_aluno = Group.objects.filter(name='Aluno').first()
-                if grupo_aluno:
-                    usuario.groups.remove(grupo_aluno)
-
-                grupo_prof, _ = Group.objects.get_or_create(name='Professor')
-                usuario.groups.add(grupo_prof)
-
-                # 3. Remove o registro da classe Aluno
-                nome_aluno = aluno.nome
-                aluno.delete()
+            nome_aluno = aluno.nome
+            converter_aluno_para_professor(aluno)
 
             messages.success(request, f'Aluno(a) {nome_aluno} foi promovido(a) a Professor(a) com sucesso!')
             return redirect('promover_aluno')

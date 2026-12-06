@@ -714,3 +714,222 @@ class PromoverAlunoTestCase(TestCase):
         self.assertIn('Professor', grupos_usuario)
         self.assertNotIn('Aluno', grupos_usuario)
 
+    def test_aluno_promovido_aparece_para_solicitacao_de_treino(self):
+        """Aluno promovido via promover_aluno aparece na solicitação de treino e recebe solicitações"""
+        from habitusapp.models import SolicitacaoDeTreino
+
+        self.client.login(username='gestor_test', password='password123')
+        self.client.post(reverse('promover_aluno'), {'aluno_id': self.aluno_joao.id})
+
+        self.user_aluno.refresh_from_db()
+        professor_joao = self.user_aluno.professor
+
+        # Outro aluno (Maria) acessa solicitar_novo_treino e vê João disponível
+        self.client.login(username='aluna_maria', password='password123')
+        resp_lista = self.client.get(reverse('solicitar_novo_treino'))
+        self.assertEqual(resp_lista.status_code, 200)
+        self.assertContains(resp_lista, 'João da Silva')
+        self.assertContains(resp_lista, reverse('solicitar_treino_professor', args=[professor_joao.id]))
+
+        # Maria envia uma solicitação para o professor promovido
+        resp_sol = self.client.post(reverse('solicitar_treino_professor', args=[professor_joao.id]), {
+            'descricao': 'Treino de hipertrofia'
+        })
+        self.assertRedirects(resp_sol, reverse('solicitar_novo_treino'))
+        self.assertTrue(
+            SolicitacaoDeTreino.objects.filter(usuario=self.user_aluno2, professor=professor_joao).exists()
+        )
+
+        # João (agora Professor) visualiza a solicitação recebida
+        self.client.login(username='aluno_joao', password='password123')
+        resp_prof = self.client.get(reverse('solicitar_novo_treino'), {'aba': 'solicitacoes-alunos'})
+        self.assertEqual(resp_prof.status_code, 200)
+        self.assertContains(resp_prof, 'Treino de hipertrofia')
+
+
+class DjangoAdminTrocarClasseTestCase(TestCase):
+    def setUp(self):
+        self.client = Client()
+        self.grupo_aluno, _ = Group.objects.get_or_create(name='Aluno')
+        self.grupo_prof, _ = Group.objects.get_or_create(name='Professor')
+        self.grupo_admin, _ = Group.objects.get_or_create(name='Admin')
+
+        self.superuser = User.objects.create_superuser(
+            username='superadmin',
+            email='superadmin@example.com',
+            password='password123'
+        )
+
+        self.user_aluno = User.objects.create_user(
+            username='aluno_carlos',
+            email='carlos@example.com',
+            password='password123',
+            first_name='Carlos',
+            last_name='Souza',
+        )
+        self.user_aluno.groups.add(self.grupo_aluno)
+        self.aluno_carlos = Aluno.objects.create(
+            user=self.user_aluno,
+            nome='Carlos Souza',
+            matricula='20262001',
+            cpf='222.333.444-55',
+            data_nasc=date(2001, 3, 20),
+            email='carlos@example.com',
+            telefone='(84) 98888-7777',
+        )
+
+        self.user_solicitante = User.objects.create_user(
+            username='aluna_ana',
+            email='ana@example.com',
+            password='password123'
+        )
+        self.user_solicitante.groups.add(self.grupo_aluno)
+        self.aluna_ana = Aluno.objects.create(
+            user=self.user_solicitante,
+            nome='Ana Lima',
+            matricula='20262002',
+            cpf='333.444.555-66',
+            data_nasc=date(2002, 7, 10),
+            email='ana@example.com',
+        )
+
+    def _admin_change_user_groups(self, user, group_ids):
+        self.client.login(username='superadmin', password='password123')
+        url = reverse('admin:auth_user_change', args=[user.id])
+        data = {
+            'username': user.username,
+            'first_name': user.first_name,
+            'last_name': user.last_name,
+            'email': user.email,
+            'is_active': 'on' if user.is_active else '',
+            'is_staff': 'on' if user.is_staff else '',
+            'is_superuser': 'on' if user.is_superuser else '',
+            'groups': [str(gid) for gid in group_ids],
+            'date_joined_0': user.date_joined.strftime('%Y-%m-%d'),
+            'date_joined_1': user.date_joined.strftime('%H:%M:%S'),
+        }
+        return self.client.post(url, data)
+
+    def test_admin_trocar_grupo_aluno_para_professor_disponibiliza_para_solicitacao(self):
+        """Trocar classe de Aluno para Professor no Django Admin cria Professor e exibe na solicitação de treino"""
+        from habitusapp.models import SolicitacaoDeTreino
+
+        response = self._admin_change_user_groups(self.user_aluno, [self.grupo_prof.id])
+        self.assertEqual(response.status_code, 302)
+
+        self.user_aluno.refresh_from_db()
+        self.assertFalse(Aluno.objects.filter(user=self.user_aluno).exists())
+        self.assertTrue(Professor.objects.filter(user=self.user_aluno).exists())
+
+        professor = self.user_aluno.professor
+        self.assertEqual(professor.nome, 'Carlos Souza')
+        self.assertEqual(professor.matricula, '20262001')
+        self.assertEqual(professor.cpf, '222.333.444-55')
+        self.assertEqual(professor.email, 'carlos@example.com')
+        self.assertTrue(professor.ativo)
+
+        grupos = list(self.user_aluno.groups.values_list('name', flat=True))
+        self.assertEqual(grupos, ['Professor'])
+
+        # Outro aluno consegue ver e solicitar treino ao novo professor
+        self.client.login(username='aluna_ana', password='password123')
+        resp_lista = self.client.get(reverse('solicitar_novo_treino'))
+        self.assertEqual(resp_lista.status_code, 200)
+        self.assertContains(resp_lista, 'Carlos Souza')
+        self.assertContains(resp_lista, reverse('solicitar_treino_professor', args=[professor.id]))
+
+        resp_sol = self.client.post(reverse('solicitar_treino_professor', args=[professor.id]), {
+            'descricao': 'Quero treino para resistência'
+        })
+        self.assertRedirects(resp_sol, reverse('solicitar_novo_treino'))
+        self.assertTrue(
+            SolicitacaoDeTreino.objects.filter(usuario=self.user_solicitante, professor=professor).exists()
+        )
+
+        # O novo professor visualiza a solicitação na aba de solicitações de alunos
+        self.client.login(username='aluno_carlos', password='password123')
+        resp_prof = self.client.get(reverse('solicitar_novo_treino'), {'aba': 'solicitacoes-alunos'})
+        self.assertEqual(resp_prof.status_code, 200)
+        self.assertContains(resp_prof, 'Quero treino para resistência')
+
+    def test_admin_adicionar_grupo_professor_sem_remover_aluno_ainda_converte(self):
+        """Se o admin marcar Professor mantendo Aluno no Django Admin, converte para Professor e limpa grupo Aluno"""
+        response = self._admin_change_user_groups(
+            self.user_aluno, [self.grupo_aluno.id, self.grupo_prof.id]
+        )
+        self.assertEqual(response.status_code, 302)
+
+        self.user_aluno.refresh_from_db()
+        self.assertFalse(Aluno.objects.filter(user=self.user_aluno).exists())
+        self.assertTrue(Professor.objects.filter(user=self.user_aluno).exists())
+        self.assertEqual(list(self.user_aluno.groups.values_list('name', flat=True)), ['Professor'])
+
+    def test_admin_atribuir_grupo_professor_a_usuario_sem_perfil_cria_professor(self):
+        """Usuário criado sem perfil que recebe grupo Professor no Django Admin passa a aparecer na solicitação"""
+        user_novo = User.objects.create_user(
+            username='prof_novo_admin',
+            email='profnovo@example.com',
+            password='password123',
+            first_name='Mariana',
+            last_name='Costa',
+        )
+        response = self._admin_change_user_groups(user_novo, [self.grupo_prof.id])
+        self.assertEqual(response.status_code, 302)
+
+        self.assertTrue(Professor.objects.filter(user=user_novo).exists())
+        self.assertEqual(user_novo.professor.nome, 'Mariana Costa')
+
+        self.client.login(username='aluna_ana', password='password123')
+        resp = self.client.get(reverse('solicitar_novo_treino'))
+        self.assertContains(resp, 'Mariana Costa')
+
+    def test_signal_troca_direta_via_orm_converte_aluno_para_professor(self):
+        """Troca de grupos diretamente via ORM também sincroniza Aluno -> Professor"""
+        self.user_aluno.groups.remove(self.grupo_aluno)
+        self.user_aluno.groups.add(self.grupo_prof)
+
+        self.assertFalse(Aluno.objects.filter(user=self.user_aluno).exists())
+        self.assertTrue(Professor.objects.filter(user=self.user_aluno).exists())
+
+    def test_admin_reverter_professor_para_aluno_preserva_treinos(self):
+        """Reverter de Professor para Aluno no Django Admin remove de Professor sem apagar treinos existentes"""
+        self._admin_change_user_groups(self.user_aluno, [self.grupo_prof.id])
+        prof = self.user_aluno.professor
+        treino = Treino.objects.create(
+            nome='Treino Preso',
+            data_inicio=date(2026, 11, 1),
+            data_fim=date(2026, 11, 30),
+            usuario=self.user_solicitante,
+            professor=prof,
+        )
+
+        self._admin_change_user_groups(self.user_aluno, [self.grupo_aluno.id])
+        self.user_aluno.refresh_from_db()
+        treino.refresh_from_db()
+
+        self.assertFalse(Professor.objects.filter(user=self.user_aluno).exists())
+        self.assertTrue(Aluno.objects.filter(user=self.user_aluno).exists())
+        self.assertIsNone(treino.professor)
+
+    def test_cadastro_professor_form_nao_entra_em_conflito_com_signal(self):
+        """ProfessorForm adiciona grupo antes de salvar Professor e deve continuar funcionando normalmente"""
+        from habitusapp.forms import ProfessorForm
+
+        form = ProfessorForm(data={
+            'nome': 'Prof Formulario',
+            'username': 'prof_form_test',
+            'password': 'password123',
+            'email': 'profform@example.com',
+            'telefone': '84999990000',
+            'data_nasc': '1990-05-10',
+            'tipo_trabalho': Professor.Tipo_Trabalho.PROFESSOR,
+            'data_admissao': '2026-01-10',
+            'inst_formacao': 'UFRN',
+            'cpf': '444.555.666-77',
+            'matricula': '19901234',
+        })
+        self.assertTrue(form.is_valid(), form.errors)
+        prof = form.save()
+        self.assertEqual(prof.cpf, '444.555.666-77')
+        self.assertTrue(prof.user.groups.filter(name='Professor').exists())
+
