@@ -933,3 +933,110 @@ class DjangoAdminTrocarClasseTestCase(TestCase):
         self.assertEqual(prof.cpf, '444.555.666-77')
         self.assertTrue(prof.user.groups.filter(name='Professor').exists())
 
+
+class InformacoesMedicasAlunoTestCase(TestCase):
+    def setUp(self):
+        self.client = Client()
+        self.grupo_aluno, _ = Group.objects.get_or_create(name='Aluno')
+        self.grupo_prof, _ = Group.objects.get_or_create(name='Professor')
+
+        self.user_aluno = User.objects.create_user(
+            username='aluno_med',
+            email='alunomed@example.com',
+            password='password123',
+        )
+        self.user_aluno.groups.add(self.grupo_aluno)
+        self.aluno = Aluno.objects.create(
+            user=self.user_aluno,
+            nome='Aluno Medico',
+            matricula='20263001',
+            cpf='777.888.999-00',
+            data_nasc=date(2003, 4, 15),
+            email='alunomed@example.com',
+        )
+
+        self.user_prof = User.objects.create_user(
+            username='prof_med',
+            email='profmed@example.com',
+            password='password123',
+        )
+        self.user_prof.groups.add(self.grupo_prof)
+        self.professor = Professor.objects.create(
+            user=self.user_prof,
+            nome='Prof Medico',
+            matricula='19950001',
+            cpf='888.999.000-11',
+            data_nasc=date(1985, 6, 20),
+            data_admissao=date(2020, 2, 1),
+            email='profmed@example.com',
+        )
+
+    def test_aluno_adiciona_e_edita_informacoes_medicas_no_perfil(self):
+        """Aluno vê a caixa de texto na aba de perfil e consegue salvar suas informações médicas"""
+        self.client.login(username='aluno_med', password='password123')
+
+        resp_get = self.client.get(reverse('perfil'))
+        self.assertEqual(resp_get.status_code, 200)
+        self.assertContains(resp_get, 'name="informacoes_medicas"')
+        self.assertContains(resp_get, 'Informações médicas')
+
+        resp_post = self.client.post(reverse('perfil'), {
+            'informacoes_medicas': 'Asma leve e lesão no menisco direito.'
+        })
+        self.assertRedirects(resp_post, reverse('perfil'))
+
+        self.aluno.refresh_from_db()
+        self.assertEqual(self.aluno.informacoes_medicas, 'Asma leve e lesão no menisco direito.')
+
+        resp_dados = self.client.get(reverse('meus_dados'))
+        self.assertContains(resp_dados, 'Asma leve e lesão no menisco direito.')
+
+    def test_professor_nao_ve_caixa_de_informacoes_medicas_no_proprio_perfil(self):
+        """A caixa de informações médicas no perfil é exibida apenas para alunos"""
+        self.client.login(username='prof_med', password='password123')
+        resp = self.client.get(reverse('perfil'))
+        self.assertEqual(resp.status_code, 200)
+        self.assertNotContains(resp, 'name="informacoes_medicas"')
+
+    def test_professor_ve_informacoes_medicas_ao_receber_solicitacao_de_treino(self):
+        """Quando o aluno solicita treino, o professor vê suas informações médicas na aba de solicitações"""
+        from habitusapp.models import SolicitacaoDeTreino
+
+        self.client.login(username='aluno_med', password='password123')
+        self.client.post(reverse('perfil'), {
+            'informacoes_medicas': 'Hipertensão controlada e hérnia de disco L4-L5.'
+        })
+
+        resp_sol = self.client.post(reverse('solicitar_treino_professor', args=[self.professor.id]), {
+            'descricao': 'Treino adaptado de fortalecimento'
+        })
+        self.assertRedirects(resp_sol, reverse('solicitar_novo_treino'))
+
+        solicitacao = SolicitacaoDeTreino.objects.get(usuario=self.user_aluno, professor=self.professor)
+        self.assertEqual(solicitacao.informacoes_medicas, 'Hipertensão controlada e hérnia de disco L4-L5.')
+
+        # Professor acessa a aba de solicitações de alunos
+        self.client.login(username='prof_med', password='password123')
+        resp_aba = self.client.get(reverse('solicitar_novo_treino'), {'aba': 'solicitacoes-alunos'})
+        self.assertEqual(resp_aba.status_code, 200)
+        self.assertContains(resp_aba, 'Informações médicas:')
+        self.assertContains(resp_aba, 'Hipertensão controlada e hérnia de disco L4-L5.')
+
+        # Também deve estar presente quando acessa /solicitar_novo_treino/ antes de clicar na aba
+        resp_padrao = self.client.get(reverse('solicitar_novo_treino'))
+        self.assertEqual(resp_padrao.status_code, 200)
+        self.assertContains(resp_padrao, 'Hipertensão controlada e hérnia de disco L4-L5.')
+
+    def test_professor_ve_aviso_quando_aluno_nao_informou_dados_medicos(self):
+        """Quando o aluno não preencheu informações médicas, professor vê mensagem padrão"""
+        self.client.login(username='aluno_med', password='password123')
+        self.client.post(reverse('solicitar_treino_professor', args=[self.professor.id]), {
+            'descricao': 'Treino para condicionamento'
+        })
+
+        self.client.login(username='prof_med', password='password123')
+        resp = self.client.get(reverse('solicitar_novo_treino'), {'aba': 'solicitacoes-alunos'})
+        self.assertEqual(resp.status_code, 200)
+        self.assertContains(resp, 'Nenhuma informação médica informada.')
+
+

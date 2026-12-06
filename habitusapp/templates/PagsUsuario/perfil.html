@@ -8,7 +8,9 @@
     <title>Perfil</title>
     <link rel="icon" href ="{% static 'icones-site/logo-h-pequena.png' %}">
     <link rel="stylesheet" href="{% static 'css/usuario/perfil.css' %}">
+    <link rel="stylesheet" href="{% static 'css/usuario/aviso.css' %}">
     <script src="{% static 'js/usuario/menu.js' %}"></script>
+    <script src="{% static 'js/usuario/aviso.js' %}"></script>
     <script src="{% static 'js/usuario/perfil.js' %}"></script>
 </head>
 <body>
@@ -138,6 +140,13 @@
         <section class="nome-pagina">
             <h1>Perfil</h1>
         </section>
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
         <section class="container">
             <div class="editar-foto">
                 <a href="#" onclick="document.getElementById('id_nova_foto').click(); return false;" class="foto-perfil-wrapper">
@@ -198,6 +207,22 @@
                     <span>Configurações</span>
                 </a>
             </div>
+
+            {% if eh_aluno %}
+            <section class="info-medicas-card">
+                <form method="POST" action="{% url 'perfil' %}" class="form-info-medicas">
+                    {% csrf_token %}
+                    <label for="id_informacoes_medicas">Informações médicas</label>
+                    <textarea
+                        id="id_informacoes_medicas"
+                        name="informacoes_medicas"
+                        rows="4"
+                        placeholder="Informe alergias, lesões, cirurgias, limitações ou observações médicas relevantes..."
+                    >{{ perfil.informacoes_medicas|default_if_none:'' }}</textarea>
+                    <button type="submit" class="btn-salvar-info-medicas">Salvar informações médicas</button>
+                </form>
+            </section>
+            {% endif %}
             
             <form id="logout-form" action="{% url 'logout' %}" method="post" style="display: none;">
                 {% csrf_token %}

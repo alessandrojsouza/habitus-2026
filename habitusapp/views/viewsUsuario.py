@@ -214,15 +214,19 @@ def detalhes_treino(request, treino_id):
 @login_required
 def meus_dados(request):
     perfil = None
+    eh_aluno = hasattr(request.user, 'aluno')
 
-    if hasattr(request.user, 'aluno'):
+    if eh_aluno:
         perfil = request.user.aluno
     elif hasattr(request.user, 'professor'):
         perfil = request.user.professor
     elif hasattr(request.user, 'admin'):
         perfil = request.user.admin
 
-    return render(request, 'PagsUsuario/meus_dados.html', {'perfil': perfil})
+    return render(request, 'PagsUsuario/meus_dados.html', {
+        'perfil': perfil,
+        'eh_aluno': eh_aluno,
+    })
 
 ##@csrf_exempt
 #@csrf_protect
@@ -232,18 +236,26 @@ def perfil(request):
     if request.user.is_authenticated:
         tem_notificacao = Notificacao.objects.filter(usuario=request.user, lida=False).exists()
     perfil = None
+    eh_aluno = hasattr(request.user, 'aluno')
 
-    if hasattr(request.user, 'aluno'):
+    if eh_aluno:
         perfil = request.user.aluno
     elif hasattr(request.user, 'professor'):
         perfil = request.user.professor
     elif hasattr(request.user, 'admin'):
         perfil = request.user.admin
 
+    if request.method == 'POST' and eh_aluno:
+        perfil.informacoes_medicas = request.POST.get('informacoes_medicas', '').strip()
+        perfil.save()
+        messages.success(request, 'Informações médicas atualizadas com sucesso!')
+        return redirect('perfil')
+
     return render(request, 'PagsUsuario/perfil.html', {
         'perfil': perfil,
-        'tem_notificacao': tem_notificacao
-        })
+        'eh_aluno': eh_aluno,
+        'tem_notificacao': tem_notificacao,
+    })
 
 
 from django.shortcuts import render, redirect
@@ -268,8 +280,9 @@ def obter_url_confirmacao(request, token):
 def editar_perfil(request):
     user = request.user
 
+    eh_aluno = hasattr(user, "aluno")
     # Verifica QUAL modelo pertence ao usuário
-    if hasattr(user, "aluno"):
+    if eh_aluno:
         perfil = user.aluno
     elif hasattr(user, "professor"):
         perfil = user.professor
@@ -292,23 +305,23 @@ def editar_perfil(request):
         if username and username != user.username:
             if User.objects.filter(username=username).exclude(pk=user.pk).exists():
                 messages.error(request, "Este nome de usuário já está em uso.")
-                return render(request, "PagsUsuario/editar_perfil.html", {"perfil": perfil})
+                return render(request, "PagsUsuario/editar_perfil.html", {"perfil": perfil, "eh_aluno": eh_aluno})
 
         # Validação de email único se for alterado
         if email and email != user.email:
             if User.objects.filter(email=email).exclude(pk=user.pk).exists():
                 messages.error(request, "Este email já está cadastrado em outra conta.")
-                return render(request, "PagsUsuario/editar_perfil.html", {"perfil": perfil})
+                return render(request, "PagsUsuario/editar_perfil.html", {"perfil": perfil, "eh_aluno": eh_aluno})
 
         # Validação de senha se informada
         tem_nova_senha = False
         if nova_senha or confirmar_senha_input:
             if nova_senha != confirmar_senha_input:
                 messages.error(request, "As senhas digitadas não coincidem.")
-                return render(request, "PagsUsuario/editar_perfil.html", {"perfil": perfil})
+                return render(request, "PagsUsuario/editar_perfil.html", {"perfil": perfil, "eh_aluno": eh_aluno})
             if len(nova_senha) < 6:
                 messages.error(request, "A nova senha deve ter no mínimo 6 caracteres.")
-                return render(request, "PagsUsuario/editar_perfil.html", {"perfil": perfil})
+                return render(request, "PagsUsuario/editar_perfil.html", {"perfil": perfil, "eh_aluno": eh_aluno})
             tem_nova_senha = True
 
         # Atualiza dados do User
@@ -325,6 +338,8 @@ def editar_perfil(request):
             perfil.data_nasc = data_nasc
         if telefone is not None:
             perfil.telefone = telefone
+        if eh_aluno and "informacoes_medicas" in request.POST:
+            perfil.informacoes_medicas = request.POST.get("informacoes_medicas", "").strip()
         perfil.save()
 
         # Se há nova senha, gera token de confirmação e envia email
@@ -377,7 +392,7 @@ Equipe Habitus
 
         return redirect("meus_dados")
 
-    return render(request, "PagsUsuario/editar_perfil.html", {"perfil": perfil})
+    return render(request, "PagsUsuario/editar_perfil.html", {"perfil": perfil, "eh_aluno": eh_aluno})
 
 
 def confirmar_senha(request, token):
@@ -1011,37 +1026,45 @@ def solicitar_novo_treino(request, professor_id=None):
         
         minhas_solicitacoes = minhas_solicitacoes.order_by('-criado_em')
         
-    elif aba_ativa == 'solicitacoes-alunos' and user.is_authenticated and user.groups.filter(name="Professor").exists():
-        # Filtros para "Solicitações de Alunos"
-        data_inicio_alunos = request.GET.get('data_inicio_alunos', data_atual)
-        data_fim_alunos = request.GET.get('data_fim_alunos', data_atual)
-        situacao_alunos = request.GET.get('situacao_alunos', 'A')
-        
+    if user.is_authenticated and user.groups.filter(name="Professor").exists():
         try:
             professor_logado = Professor.objects.get(user=user)
-            solicitacoes_alunos = SolicitacaoDeTreino.objects.filter(professor=professor_logado)
-            
-            # Aplicar filtros de data
-            if data_inicio_alunos:
+            solicitacoes_qs = SolicitacaoDeTreino.objects.filter(
+                professor=professor_logado
+            ).select_related('usuario', 'usuario__aluno')
+
+            if aba_ativa == 'solicitacoes-alunos':
+                data_inicio_alunos = request.GET.get('data_inicio_alunos', data_atual)
+                data_fim_alunos = request.GET.get('data_fim_alunos', data_atual)
+                situacao_alunos = request.GET.get('situacao_alunos', 'A')
+
+                if data_inicio_alunos:
+                    try:
+                        data_inicio_obj = datetime.strptime(data_inicio_alunos, '%Y-%m-%d').date()
+                        solicitacoes_qs = solicitacoes_qs.filter(criado_em__date__gte=data_inicio_obj)
+                    except ValueError:
+                        pass
+
+                if data_fim_alunos:
+                    try:
+                        data_fim_obj = datetime.strptime(data_fim_alunos, '%Y-%m-%d').date()
+                        solicitacoes_qs = solicitacoes_qs.filter(criado_em__date__lte=data_fim_obj)
+                    except ValueError:
+                        pass
+
+                if situacao_alunos and situacao_alunos in ['A', 'C', 'R']:
+                    solicitacoes_qs = solicitacoes_qs.filter(status=situacao_alunos)
+            else:
+                solicitacoes_qs = solicitacoes_qs.filter(status='A')
+
+            solicitacoes_alunos = list(solicitacoes_qs.order_by('-criado_em'))
+            for sol in solicitacoes_alunos:
                 try:
-                    data_inicio_obj = datetime.strptime(data_inicio_alunos, '%Y-%m-%d').date()
-                    solicitacoes_alunos = solicitacoes_alunos.filter(criado_em__date__gte=data_inicio_obj)
-                except ValueError:
-                    pass
-            
-            if data_fim_alunos:
-                try:
-                    data_fim_obj = datetime.strptime(data_fim_alunos, '%Y-%m-%d').date()
-                    solicitacoes_alunos = solicitacoes_alunos.filter(criado_em__date__lte=data_fim_obj)
-                except ValueError:
-                    pass
-            
-            # Aplicar filtro de situação
-            if situacao_alunos and situacao_alunos in ['A', 'C', 'R']:
-                solicitacoes_alunos = solicitacoes_alunos.filter(status=situacao_alunos)
-            
-            solicitacoes_alunos = solicitacoes_alunos.order_by('-criado_em')
-            
+                    aluno_sol = sol.usuario.aluno
+                except Aluno.DoesNotExist:
+                    aluno_sol = None
+                info_aluno = aluno_sol.informacoes_medicas if aluno_sol else ''
+                sol.informacoes_medicas_aluno = info_aluno or sol.informacoes_medicas or ''
         except Professor.DoesNotExist:
             solicitacoes_alunos = None
 
@@ -1076,6 +1099,8 @@ def solicitar_novo_treino(request, professor_id=None):
             solicitacao = form.save(commit=False)
             solicitacao.usuario = user
             solicitacao.professor = professor
+            if hasattr(user, 'aluno'):
+                solicitacao.informacoes_medicas = user.aluno.informacoes_medicas or ''
             solicitacao.save()
             messages.success(request, "Solicitação enviada com sucesso!")
             return redirect('solicitar_novo_treino')

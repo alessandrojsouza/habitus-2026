@@ -13,6 +13,7 @@ class SolicitacaoDeTreino(models.Model):
     usuario = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='solicitacoes')
     professor = models.ForeignKey(Professor, on_delete=models.CASCADE, related_name='solicitacoes')
     descricao = models.TextField(max_length=2000, blank=True)
+    informacoes_medicas = models.TextField(blank=True, null=True, verbose_name='Informações médicas')
     criado_em = models.DateTimeField(default=timezone.now)
     status = models.CharField(max_length=1, choices=STATUS_CHOICES, default='A')
 

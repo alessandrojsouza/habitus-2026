@@ -329,6 +329,17 @@
                             </div>
 
                             <div class="solicitacao-linha">
+                                <span class="label">Informações médicas:</span>
+                                <span class="valor">
+                                    {% if sol.informacoes_medicas_aluno %}
+                                        {{ sol.informacoes_medicas_aluno|linebreaksbr }}
+                                    {% else %}
+                                        Nenhuma informação médica informada.
+                                    {% endif %}
+                                </span>
+                            </div>
+
+                            <div class="solicitacao-linha">
                                 <span class="label">Data:</span>
                                 <span class="valor">{{ sol.criado_em|date:"d/m/Y H:i" }}</span>
                             </div>

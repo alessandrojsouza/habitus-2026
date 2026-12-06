@@ -12,6 +12,7 @@ class Aluno(models.Model):
     data_nasc = models.DateField()
     email = models.EmailField(unique=True)
     telefone = models.CharField(max_length=15, blank=True, null=True)
+    informacoes_medicas = models.TextField(blank=True, null=True, verbose_name='Informações médicas')
     data_criacao = models.DateTimeField(auto_now_add=True)
 
 

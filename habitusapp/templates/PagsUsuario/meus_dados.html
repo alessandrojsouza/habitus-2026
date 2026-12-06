@@ -185,6 +185,11 @@
 
             <strong>Telefone:</strong>
             <p>{% if perfil.telefone %}{{ perfil.telefone }}{% else %}Não informado{% endif %}</p>
+
+            {% if eh_aluno %}
+            <strong>Informações médicas:</strong>
+            <p>{% if perfil.informacoes_medicas %}{{ perfil.informacoes_medicas|linebreaksbr }}{% else %}Não informado{% endif %}</p>
+            {% endif %}
         </div>
 
         <div class="btn-editar-dados">

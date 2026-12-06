@@ -194,6 +194,12 @@
                 <label>Telefone:</label>
                 <input type="text" name="telefone" value="{{ perfil.telefone }}">
             </div>
+            {% if eh_aluno %}
+            <div>
+                <label for="id_informacoes_medicas">Informações médicas:</label>
+                <textarea id="id_informacoes_medicas" name="informacoes_medicas" rows="4" placeholder="Informe alergias, lesões, cirurgias ou observações médicas...">{{ perfil.informacoes_medicas|default_if_none:'' }}</textarea>
+            </div>
+            {% endif %}
 
             <section class="botoes">
                 <a href="{% url 'meus_dados' %}">Cancelar</a>

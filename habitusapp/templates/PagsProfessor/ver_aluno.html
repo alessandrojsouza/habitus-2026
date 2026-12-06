@@ -255,6 +255,8 @@
                     <p>{{ aluno.telefone }}</p>
                     <p>E-mail: </p>
                     <p>{{ aluno.user.email }}</p>
+                    <p>Informações médicas: </p>
+                    <p>{% if aluno.informacoes_medicas %}{{ aluno.informacoes_medicas|linebreaksbr }}{% else %}Nenhuma informação médica informada.{% endif %}</p>
                     <p>Senha: </p>
                     <p> ****** </p>
                 
