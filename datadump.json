@@ -440,7 +440,7 @@
   "model": "auth.user",
   "fields": {
     "password": "pbkdf2_sha256$600000$oXFDeWEct9SMe7mTnQbcVG$/q+xjXe90TUCt3sYPTNYtgCssea8EfhLT5n8m9p6bhk=",
-    "last_login": "2026-04-26T19:41:05.563Z",
+    "last_login": "2026-12-06T19:45:44.948Z",
     "is_superuser": true,
     "username": "habitus",
     "first_name": "",
@@ -1626,6 +1626,798 @@
   }
 },
 {
+  "model": "habitusapp.exercicio",
+  "pk": 161,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Elevação frontal",
+    "grupo_muscular": "Ombro",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 162,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Elevação lateral unilateral (polia ou halteres)",
+    "grupo_muscular": "Ombro",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 163,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Desenvolvimento com halteres",
+    "grupo_muscular": "Ombro",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 164,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Desenvolvimento Arnold",
+    "grupo_muscular": "Ombro",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 165,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Remada alta (polia ou barra)",
+    "grupo_muscular": "Ombro",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 166,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Barra fixa",
+    "grupo_muscular": "Dorsal",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 167,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Puxada alta supinada",
+    "grupo_muscular": "Dorsal",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 168,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Puxada alta com triângulo",
+    "grupo_muscular": "Dorsal",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 169,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Puxada alta unilateral",
+    "grupo_muscular": "Dorsal",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 170,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Pulldown com corda",
+    "grupo_muscular": "Dorsal",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 171,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Remada curvada supinada",
+    "grupo_muscular": "Dorsal",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 172,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Remada cavalinho",
+    "grupo_muscular": "Dorsal",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 173,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Remada baixa pronada",
+    "grupo_muscular": "Dorsal",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 174,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Remada baixa supinada",
+    "grupo_muscular": "Dorsal",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 175,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Remada baixa unilateral",
+    "grupo_muscular": "Dorsal",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 176,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Remada australiana",
+    "grupo_muscular": "Dorsal",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 177,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Remada no TRX",
+    "grupo_muscular": "Dorsal",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 178,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Agachamento livre",
+    "grupo_muscular": "Quadriceps",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 179,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Agachamento no hack articulado",
+    "grupo_muscular": "Quadriceps",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 180,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Agachamento sumô",
+    "grupo_muscular": "Quadriceps",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 181,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Agachamento na barra hexagonal",
+    "grupo_muscular": "Quadriceps",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 182,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Agachamento com bola suíça",
+    "grupo_muscular": "Quadriceps",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 183,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Agachamento no TRX",
+    "grupo_muscular": "Quadriceps",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 184,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Agachamento isométrico na parede",
+    "grupo_muscular": "Quadriceps",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 185,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Agachamento com desenvolvimento",
+    "grupo_muscular": "Quadriceps",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 186,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Avanço com halteres",
+    "grupo_muscular": "Quadriceps",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 187,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Avanço no Smith",
+    "grupo_muscular": "Quadriceps",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 188,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Avanço no TRX",
+    "grupo_muscular": "Quadriceps",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 189,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Afundo com halteres",
+    "grupo_muscular": "Quadriceps",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 190,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Afundo com step",
+    "grupo_muscular": "Quadriceps",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 191,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Afundo no TRX",
+    "grupo_muscular": "Quadriceps",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 192,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Cadeira adutora",
+    "grupo_muscular": "Quadriceps",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 193,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Elevação pélvica unilateral",
+    "grupo_muscular": "Glúteos",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 194,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Elevação pélvica com elástico",
+    "grupo_muscular": "Glúteos",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 195,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Levantamento terra sumô",
+    "grupo_muscular": "Glúteos",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 196,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Step Up",
+    "grupo_muscular": "Glúteos",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 197,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Coice na polia",
+    "grupo_muscular": "Glúteos",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 198,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Coice com caneleira",
+    "grupo_muscular": "Glúteos",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 199,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Extensão de quadril livre",
+    "grupo_muscular": "Glúteos",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 200,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Extensão de quadril sentada (polia ou caneleira)",
+    "grupo_muscular": "Glúteos",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 201,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Abdução cruzada na polia",
+    "grupo_muscular": "Glúteos",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 202,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Abdução com elástico",
+    "grupo_muscular": "Glúteos",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 203,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Stiff com halteres",
+    "grupo_muscular": "Isquiotibiais",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 204,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Stiff unilateral",
+    "grupo_muscular": "Isquiotibiais",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 205,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Bom dia com barra",
+    "grupo_muscular": "Isquiotibiais",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 206,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Bom dia no hack articulado",
+    "grupo_muscular": "Isquiotibiais",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 207,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Flexora em pé com caneleira",
+    "grupo_muscular": "Isquiotibiais",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 208,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Flexora na bola suíça",
+    "grupo_muscular": "Isquiotibiais",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 209,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Panturrilha em pé",
+    "grupo_muscular": "Panturrilha",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 210,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Supino reto guiado",
+    "grupo_muscular": "Peito",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 211,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Supino inclinado guiado",
+    "grupo_muscular": "Peito",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 212,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Flexão de braços no banco",
+    "grupo_muscular": "Peito",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 213,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Flexão de braços com step",
+    "grupo_muscular": "Peito",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 214,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Flexão de braços no Smith",
+    "grupo_muscular": "Peito",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 215,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Rosca direta com barra",
+    "grupo_muscular": "Biceps",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 216,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Rosca direta com halteres",
+    "grupo_muscular": "Biceps",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 217,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Rosca direta no banco",
+    "grupo_muscular": "Biceps",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 218,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Rosca direta unilateral na polia",
+    "grupo_muscular": "Biceps",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 219,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Bíceps unilateral na polia alta",
+    "grupo_muscular": "Biceps",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 220,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Tríceps francês",
+    "grupo_muscular": "Triceps",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 221,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Tríceps francês unilateral",
+    "grupo_muscular": "Triceps",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 222,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Tríceps coice unilateral",
+    "grupo_muscular": "Triceps",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 223,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Extensão de tríceps com halteres",
+    "grupo_muscular": "Triceps",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 224,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Tríceps banco",
+    "grupo_muscular": "Triceps",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 225,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Encolhimento com barra",
+    "grupo_muscular": "Trapézio",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
+  "model": "habitusapp.exercicio",
+  "pk": 226,
+  "fields": {
+    "video": "",
+    "imagem": "",
+    "nome": "Encolhimento com halteres",
+    "grupo_muscular": "Trapézio",
+    "dificuldade": "Iniciante",
+    "descricao": ""
+  }
+},
+{
   "model": "habitusapp.professor",
   "pk": 7,
   "fields": {
@@ -1798,6 +2590,7 @@
     "data_nasc": "2000-06-19",
     "email": "aluno@gmail.com",
     "telefone": "84981382089",
+    "informacoes_medicas": null,
     "data_criacao": "2025-06-20T02:07:33.125Z"
   }
 },
@@ -1815,6 +2608,7 @@
     "data_nasc": "2008-07-04",
     "email": "arthur@gmail.com",
     "telefone": "(76) 77777-7777",
+    "informacoes_medicas": null,
     "data_criacao": "2026-04-07T11:59:24.091Z"
   }
 },
@@ -1832,6 +2626,7 @@
     "data_nasc": "2003-07-06",
     "email": "davi@gmail.com",
     "telefone": "(11) 11111-1111",
+    "informacoes_medicas": null,
     "data_criacao": "2026-04-26T18:52:08.263Z"
   }
 },
@@ -1849,6 +2644,7 @@
     "data_nasc": "2002-01-01",
     "email": "jose@email.com",
     "telefone": "(99) 9999-9999",
+    "informacoes_medicas": null,
     "data_criacao": "2026-05-18T20:29:49.511Z"
   }
 },
@@ -2191,13 +2987,13 @@
     "dias_treinados": [
       {
         "date": "2026-04-12",
-        "treino_id": 94,
-        "nome": "Dandan peitos"
+        "nome": "Dandan peitos",
+        "treino_id": 94
       },
       {
         "date": "2026-05-08",
-        "treino_id": 94,
-        "nome": "Dandan peitos"
+        "nome": "Dandan peitos",
+        "treino_id": 94
       }
     ],
     "ultimo_treino_id": 94,
@@ -2369,6 +3165,7 @@
     ],
     "professor": 7,
     "descricao": "treino de hopertrofia",
+    "informacoes_medicas": null,
     "criado_em": "2026-04-10T11:54:03.620Z",
     "status": "C"
   }
@@ -7651,7 +8448,7 @@
   "model": "admin.logentry",
   "pk": 294,
   "fields": {
-    "action_time": "2025-08-04T13:46:16.000Z",
+    "action_time": "2025-08-04T13:46:16Z",
     "user": [
       "habitus"
     ],
@@ -14923,7 +15720,7 @@
   "model": "admin.logentry",
   "pk": 698,
   "fields": {
-    "action_time": "2026-04-12T21:19:00.000Z",
+    "action_time": "2026-04-12T21:19:00Z",
     "user": [
       "habitus"
     ],
@@ -16699,6 +17496,1194 @@
     "object_repr": "DaviW",
     "action_flag": 2,
     "change_message": "[{\"changed\": {\"fields\": [\"Groups\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 797,
+  "fields": {
+    "action_time": "2026-12-06T19:45:45.156Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "161",
+    "object_repr": "Elevação frontal",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 798,
+  "fields": {
+    "action_time": "2026-12-06T19:45:45.226Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "162",
+    "object_repr": "Elevação lateral unilateral (polia ou halteres)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 799,
+  "fields": {
+    "action_time": "2026-12-06T19:45:45.276Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "163",
+    "object_repr": "Desenvolvimento com halteres",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 800,
+  "fields": {
+    "action_time": "2026-12-06T19:45:45.364Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "164",
+    "object_repr": "Desenvolvimento Arnold",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 801,
+  "fields": {
+    "action_time": "2026-12-06T19:45:45.415Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "165",
+    "object_repr": "Remada alta (polia ou barra)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 802,
+  "fields": {
+    "action_time": "2026-12-06T19:45:45.476Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "166",
+    "object_repr": "Barra fixa",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 803,
+  "fields": {
+    "action_time": "2026-12-06T19:45:45.586Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "167",
+    "object_repr": "Puxada alta supinada",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 804,
+  "fields": {
+    "action_time": "2026-12-06T19:45:45.680Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "168",
+    "object_repr": "Puxada alta com triângulo",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 805,
+  "fields": {
+    "action_time": "2026-12-06T19:45:45.737Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "169",
+    "object_repr": "Puxada alta unilateral",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 806,
+  "fields": {
+    "action_time": "2026-12-06T19:45:45.795Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "170",
+    "object_repr": "Pulldown com corda",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 807,
+  "fields": {
+    "action_time": "2026-12-06T19:45:45.853Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "171",
+    "object_repr": "Remada curvada supinada",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 808,
+  "fields": {
+    "action_time": "2026-12-06T19:45:45.904Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "172",
+    "object_repr": "Remada cavalinho",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 809,
+  "fields": {
+    "action_time": "2026-12-06T19:45:45.963Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "173",
+    "object_repr": "Remada baixa pronada",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 810,
+  "fields": {
+    "action_time": "2026-12-06T19:45:46.018Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "174",
+    "object_repr": "Remada baixa supinada",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 811,
+  "fields": {
+    "action_time": "2026-12-06T19:45:46.091Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "175",
+    "object_repr": "Remada baixa unilateral",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 812,
+  "fields": {
+    "action_time": "2026-12-06T19:45:46.168Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "176",
+    "object_repr": "Remada australiana",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 813,
+  "fields": {
+    "action_time": "2026-12-06T19:45:46.227Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "177",
+    "object_repr": "Remada no TRX",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 814,
+  "fields": {
+    "action_time": "2026-12-06T19:45:46.281Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "178",
+    "object_repr": "Agachamento livre",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 815,
+  "fields": {
+    "action_time": "2026-12-06T19:45:46.335Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "179",
+    "object_repr": "Agachamento no hack articulado",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 816,
+  "fields": {
+    "action_time": "2026-12-06T19:45:46.393Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "180",
+    "object_repr": "Agachamento sumô",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 817,
+  "fields": {
+    "action_time": "2026-12-06T19:45:46.448Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "181",
+    "object_repr": "Agachamento na barra hexagonal",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 818,
+  "fields": {
+    "action_time": "2026-12-06T19:45:46.501Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "182",
+    "object_repr": "Agachamento com bola suíça",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 819,
+  "fields": {
+    "action_time": "2026-12-06T19:45:46.560Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "183",
+    "object_repr": "Agachamento no TRX",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 820,
+  "fields": {
+    "action_time": "2026-12-06T19:45:46.634Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "184",
+    "object_repr": "Agachamento isométrico na parede",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 821,
+  "fields": {
+    "action_time": "2026-12-06T19:45:46.695Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "185",
+    "object_repr": "Agachamento com desenvolvimento",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 822,
+  "fields": {
+    "action_time": "2026-12-06T19:45:46.772Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "186",
+    "object_repr": "Avanço com halteres",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 823,
+  "fields": {
+    "action_time": "2026-12-06T19:45:46.830Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "187",
+    "object_repr": "Avanço no Smith",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 824,
+  "fields": {
+    "action_time": "2026-12-06T19:45:46.888Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "188",
+    "object_repr": "Avanço no TRX",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 825,
+  "fields": {
+    "action_time": "2026-12-06T19:45:46.941Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "189",
+    "object_repr": "Afundo com halteres",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 826,
+  "fields": {
+    "action_time": "2026-12-06T19:45:47.000Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "190",
+    "object_repr": "Afundo com step",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 827,
+  "fields": {
+    "action_time": "2026-12-06T19:45:47.065Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "191",
+    "object_repr": "Afundo no TRX",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 828,
+  "fields": {
+    "action_time": "2026-12-06T19:45:47.147Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "192",
+    "object_repr": "Cadeira adutora",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 829,
+  "fields": {
+    "action_time": "2026-12-06T19:45:47.198Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "193",
+    "object_repr": "Elevação pélvica unilateral",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 830,
+  "fields": {
+    "action_time": "2026-12-06T19:45:47.257Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "194",
+    "object_repr": "Elevação pélvica com elástico",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 831,
+  "fields": {
+    "action_time": "2026-12-06T19:45:47.316Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "195",
+    "object_repr": "Levantamento terra sumô",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 832,
+  "fields": {
+    "action_time": "2026-12-06T19:45:47.378Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "196",
+    "object_repr": "Step Up",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 833,
+  "fields": {
+    "action_time": "2026-12-06T19:45:47.466Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "197",
+    "object_repr": "Coice na polia",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 834,
+  "fields": {
+    "action_time": "2026-12-06T19:45:47.521Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "198",
+    "object_repr": "Coice com caneleira",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 835,
+  "fields": {
+    "action_time": "2026-12-06T19:45:47.571Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "199",
+    "object_repr": "Extensão de quadril livre",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 836,
+  "fields": {
+    "action_time": "2026-12-06T19:45:47.679Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "200",
+    "object_repr": "Extensão de quadril sentada (polia ou caneleira)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 837,
+  "fields": {
+    "action_time": "2026-12-06T19:45:47.737Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "201",
+    "object_repr": "Abdução cruzada na polia",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 838,
+  "fields": {
+    "action_time": "2026-12-06T19:45:47.806Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "202",
+    "object_repr": "Abdução com elástico",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 839,
+  "fields": {
+    "action_time": "2026-12-06T19:45:47.861Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "203",
+    "object_repr": "Stiff com halteres",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 840,
+  "fields": {
+    "action_time": "2026-12-06T19:45:47.918Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "204",
+    "object_repr": "Stiff unilateral",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 841,
+  "fields": {
+    "action_time": "2026-12-06T19:45:47.972Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "205",
+    "object_repr": "Bom dia com barra",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 842,
+  "fields": {
+    "action_time": "2026-12-06T19:45:48.028Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "206",
+    "object_repr": "Bom dia no hack articulado",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 843,
+  "fields": {
+    "action_time": "2026-12-06T19:45:48.099Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "207",
+    "object_repr": "Flexora em pé com caneleira",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 844,
+  "fields": {
+    "action_time": "2026-12-06T19:45:48.170Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "208",
+    "object_repr": "Flexora na bola suíça",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 845,
+  "fields": {
+    "action_time": "2026-12-06T19:45:48.232Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "209",
+    "object_repr": "Panturrilha em pé",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 846,
+  "fields": {
+    "action_time": "2026-12-06T19:45:48.288Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "210",
+    "object_repr": "Supino reto guiado",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 847,
+  "fields": {
+    "action_time": "2026-12-06T19:45:48.353Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "211",
+    "object_repr": "Supino inclinado guiado",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 848,
+  "fields": {
+    "action_time": "2026-12-06T19:45:48.406Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "212",
+    "object_repr": "Flexão de braços no banco",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 849,
+  "fields": {
+    "action_time": "2026-12-06T19:45:48.465Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "213",
+    "object_repr": "Flexão de braços com step",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 850,
+  "fields": {
+    "action_time": "2026-12-06T19:45:48.524Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "214",
+    "object_repr": "Flexão de braços no Smith",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 851,
+  "fields": {
+    "action_time": "2026-12-06T19:45:48.583Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "215",
+    "object_repr": "Rosca direta com barra",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 852,
+  "fields": {
+    "action_time": "2026-12-06T19:45:48.744Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "216",
+    "object_repr": "Rosca direta com halteres",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 853,
+  "fields": {
+    "action_time": "2026-12-06T19:45:48.823Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "217",
+    "object_repr": "Rosca direta no banco",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 854,
+  "fields": {
+    "action_time": "2026-12-06T19:45:48.911Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "218",
+    "object_repr": "Rosca direta unilateral na polia",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 855,
+  "fields": {
+    "action_time": "2026-12-06T19:45:48.974Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "219",
+    "object_repr": "Bíceps unilateral na polia alta",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 856,
+  "fields": {
+    "action_time": "2026-12-06T19:45:49.028Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "220",
+    "object_repr": "Tríceps francês",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 857,
+  "fields": {
+    "action_time": "2026-12-06T19:45:49.095Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "221",
+    "object_repr": "Tríceps francês unilateral",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 858,
+  "fields": {
+    "action_time": "2026-12-06T19:45:49.157Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "222",
+    "object_repr": "Tríceps coice unilateral",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 859,
+  "fields": {
+    "action_time": "2026-12-06T19:45:49.210Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "223",
+    "object_repr": "Extensão de tríceps com halteres",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 860,
+  "fields": {
+    "action_time": "2026-12-06T19:45:49.291Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "224",
+    "object_repr": "Tríceps banco",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 861,
+  "fields": {
+    "action_time": "2026-12-06T19:45:49.350Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "225",
+    "object_repr": "Encolhimento com barra",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 862,
+  "fields": {
+    "action_time": "2026-12-06T19:45:49.411Z",
+    "user": [
+      "habitus"
+    ],
+    "content_type": [
+      "habitusapp",
+      "exercicio"
+    ],
+    "object_id": "226",
+    "object_repr": "Encolhimento com halteres",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
   }
 }
 ]

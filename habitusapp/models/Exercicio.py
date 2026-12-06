@@ -12,6 +12,7 @@ class Exercicio(models.Model):
         ISQUIOTIBIAIS = 'Isquiotibiais', 'Isquiotibiais'
         PANTURRILHA = 'Panturrilha', 'Panturrilha'
         ABDOMINAIS = 'Abdominais', 'Abdominais'
+        TRAPEZIO = 'Trapézio', 'Trapézio'
 
     class DificuldadeChoices(models.TextChoices):
         INICIANTE = 'Iniciante', 'Iniciante'
